@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A common translation makes every offset nonnegative and bijects the valid shifts.",
+      "clause": "fixed-offsets",
+      "conclusion": "All translated entries use the same shift against the same set.",
+      "definitions": "A finite set of integers gives a finite collection of distinct offsets.",
+      "dependencies": "The target uses Mathlib's finite sets and integer addition.",
+      "hypotheses": "The admissibility hypothesis depends on the chosen set.",
+      "nonvacuity": "The domain includes both the offsets zero and two and their translate by minus three.",
+      "quantifiers": "The universal quantifier chooses the whole set before any successful shift is selected.",
+      "scope_and_credit": "Maynard uses distinct nonnegative offsets. Polymath uses increasing integer offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Primality of p ensures p is at least two. Each prime modulus has at least one class outside a singleton.",
+      "clause": "admissibility",
+      "conclusion": "The local condition is the premise for infinitely many simultaneous prime shifts.",
+      "definitions": "The divisibility of h minus a by p is exactly congruence to a modulo p.",
+      "dependencies": "The cast from natural numbers to integers preserves the prime modulus. Prime divisibility of a product detects divisibility of some factor.",
+      "hypotheses": "The antecedent requires one missing class for each prime. Shifting by minus a avoids divisibility by that prime.",
+      "nonvacuity": "The offsets zero and two miss a class at every prime. The offsets zero and one fail at two.",
+      "quantifiers": "For every natural prime p, one may choose an integer a that works for every member h.",
+      "scope_and_credit": "Maynard and Polymath state the missing-class condition. The product condition in Friedlander, Luca and Stoiciu reduces to it when all slopes are one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonpositive sum becomes zero under the conversion. Both zero and one fail the primality test.",
+      "clause": "positive-primes",
+      "conclusion": "The natural primality test succeeds exactly when the translated integer is a positive prime.",
+      "definitions": "The translated value is the integer sum of the shift and the offset.",
+      "dependencies": "Mathlib supplies Int.toNat and Nat.Prime. Positive integers retain their values under Int.toNat.",
+      "hypotheses": "The same integer shift is used in each primality test.",
+      "nonvacuity": "The shift three gives the two prime values three and five for the offsets zero and two.",
+      "quantifiers": "Each candidate shift must work for every member of the offset set.",
+      "scope_and_credit": "The all-entry requirement is Maynard's conclusion and Polymath's full case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty set, the valid shifts have a finite lower bound. Infinitude therefore gives arbitrarily large positive shifts.",
+      "clause": "infinitely-many-shifts",
+      "conclusion": "A proof establishes infinitude. A disproof yields an admissible set with finitely many qualifying shifts.",
+      "definitions": "Set infinitude applies to the set of shifts satisfying the primality predicate.",
+      "dependencies": "The target uses Mathlib's Set.Infinite over integers. Its statement needs only the registered local condition.",
+      "hypotheses": "The local admissibility condition is the premise for the fixed offset set. The proposition adds no distribution hypothesis.",
+      "nonvacuity": "For the offsets zero and two, the conclusion asserts infinitely many twin prime pairs.",
+      "quantifiers": "Every admissible finite offset set must have infinitely many qualifying integer shifts.",
+      "scope_and_credit": "Polymath's all-prime case has this conclusion. Hardy and Littlewood give a counting rate and leading constant under Hypothesis X.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Chinese statement and the explicit empty-set convention in the frozen manuscript count integer shift parameters. All shifts of the empty set give the same image.",
+      "clause": "small-offset-sets",
+      "conclusion": "Every integer shift works for the empty set. For a singleton, subtracting its offset from each prime gives infinitely many valid shifts.",
+      "definitions": "Membership in the empty set imposes no constraints. Membership in a singleton specifies its one offset.",
+      "dependencies": "These cases use the infinitude of the integers and the infinitude of the primes.",
+      "hypotheses": "Admissibility is automatic for the empty set. A singleton occupies one class out of at least two modulo each prime.",
+      "nonvacuity": "The admissible pair with offsets zero and two is a separate instance beyond these elementary cases.",
+      "quantifiers": "The same universal claim includes offset sets of size zero and one.",
+      "scope_and_credit": "Polymath states the conjectural all-prime case for length at least two. Including the elementary smaller cases preserves the question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd9b1f47a6380cb03a572cdbf6dd7d6f6db3bfea8c603143731760a576d53cdc",
+  "repository": "lean4human/L4H-20261212-201440-F1A9-InfinitelyManyPrimeTranslatesOfAdmissibleOffsets",
+  "reviewer_operation": "site-review-Jsv4jjFpOy3iivz-CE8TWnIEWZxWKPnl3biVE1r446o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Maynard's displayed conjecture on page 383 asks for infinitely many integer shifts of each admissible finite set of distinct nonnegative offsets. A common translation preserves admissibility and bijects prime shifts, so arbitrary integer offsets give the same question. Polymath explicitly states the full case for increasing integer tuples of length at least two in Section 3. The empty and singleton cases follow directly. The target captures the full fixed-offset question. Its negation asserts an admissible offset set with finitely many prime shifts. Dickson's general-slope conjecture and Hardy and Littlewood's conditional counting result supply historical context. The verified references describe conjectures, partial results, or results under additional hypotheses. Maynard is credited as the source of the displayed formulation. The frozen attribution leaves historical priority open.",
+  "source_digest": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3",
+  "target_id": "proposition"
+}

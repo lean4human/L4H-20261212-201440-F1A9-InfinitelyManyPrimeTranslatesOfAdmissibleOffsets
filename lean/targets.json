@@ -24,6 +24,30 @@
           "value": "该命题问每个指定的可容许模式是否都在素数中无穷次出现。孪生素数是其中一个特例。此形式化可核验覆盖全部固定偏移的证明，也可核验一个可容许模式的反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The English and Chinese assumptions include the empty and singleton sets. For the empty set, every integer shift qualifies, even though the translated images all equal the empty set. A singleton misses a class modulo every prime and has one valid shift per prime. Negative offsets are allowed and can be normalized by a common translation.",
+        "correspondence": {
+          "conclusion": "The set of integer shifts for which every translated value is a positive prime is infinite. For nonempty offset sets, every valid shift is bounded below by two minus the smallest offset.",
+          "correspondence": "Sorting an offset set gives Polymath's increasing tuple. Adding a common integer c makes any finite set nonnegative and takes a missing residue a to a plus c. Replacing a shift n by n minus c preserves every translated value and gives a bijection of valid shifts. This recovers Maynard's formulation and its integer-offset version from each other.",
+          "definitions": "A finite set represents distinct offsets. A residue class represented by an integer a is missing modulo p exactly when p divides none of the differences h minus a. The shift by minus a then avoids multiples of p.",
+          "hypotheses": "The target fixes the finite offset set first and allows a separate missing residue class for each natural prime. The outer implication asks for the prime shifts only for admissible sets.",
+          "reviewer": "site-review-Jsv4jjFpOy3iivz-CE8TWnIEWZxWKPnl3biVE1r446o",
+          "scope": "Friedlander, Luca and Stoiciu, Integers 7 (2007), A31, page 3, Conjecture 1, restate Dickson's infinitude conjecture for linear forms with arbitrary positive slopes. FormalConjectures/Paper/PrimeTuples.lean at 9bc65daced6ad17f08f3fada894af359ce75c38b has positive-natural slopes and natural intercepts. The frozen target has slope one throughout. Common translation normalizes any negative offsets before comparing with the upstream natural intercepts. Hardy and Littlewood, Acta Mathematica 44 (1923), page 61, Theorem X1 and equations 5.663 and 5.664, derive a counting asymptotic from Hypothesis X on page 56. Admissibility makes every factor of the singular series positive. Beyond the primes dividing an offset difference and the primes at most the tuple size, each factor differs from one by order one over p squared. The product is therefore positive, and the diverging logarithmic integral would imply infinitude. The frozen conclusion asserts infinitude.",
+          "source_statement": "James Maynard, Small gaps between primes, Annals of Mathematics 181 (2015), Section 1, printed page 383, states infinitude for admissible sets of distinct nonnegative offsets. D. H. J. Polymath, arXiv:1407.4897v4, Section 3, page 8, gives the all-prime case for increasing tuples of integer offsets in and after Claim 3.1."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses its finite sets, integers, natural-number primality, divisibility, and set infinitude. It defines a closed proposition. The cited papers supply the statement and background. The fixed upstream declaration ends with a placeholder proof. Polymath's Theorem 3.2 establishes partial results. Lee's arXiv:2610.32672v2, Theorem 1.1, assumes Hypothesis 2.1 and covers fixed even gaps for pairs. The MathWorld reference discusses the open twin prime instance.",
+        "domains": "Offsets, representatives of residue classes, and shifts are integers. The modulus is a natural prime cast to an integer for divisibility. Int.toNat preserves the value of a positive translated integer and sends a nonpositive integer to zero.",
+        "evidence": {
+          "audit_sha256": "635b36cab4e2a21ec52b8e62c0461f97aaf27996b6f9ff21d8cf15062d3037eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd9b1f47a6380cb03a572cdbf6dd7d6f6db3bfea8c603143731760a576d53cdc"
+        },
+        "nonvacuity": "The offsets zero and two miss the odd class modulo two and miss a class modulo every larger prime. Their conclusion is the twin prime conjecture. The offsets zero and one cover both classes modulo two, so the admissibility implication does not apply to them.",
+        "preparer": "site-publication-000aed947e30c6e3c235226af9a8fdc3853ef784",
+        "reviewer": "site-review-Jsv4jjFpOy3iivz-CE8TWnIEWZxWKPnl3biVE1r446o",
+        "source_sha256": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3",
+        "target_digest": "ae4e44508e8d7b651de917467e1be7a41876e2e88c5bef2a67ba3dd4b5a7f853"
+      },
       "source": {
         "authors": [
           "James Maynard"
@@ -34,7 +58,7 @@
         "revision": "000aed947e30c6e3c235226af9a8fdc3853ef784",
         "sha256": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae4e44508e8d7b651de917467e1be7a41876e2e88c5bef2a67ba3dd4b5a7f853"
     }
   }
