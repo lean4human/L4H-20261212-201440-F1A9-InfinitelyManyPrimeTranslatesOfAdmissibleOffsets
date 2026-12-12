@@ -31,8 +31,8 @@
         "locator": "Annals of Mathematics 181 (2015), p. 383, Section 1, Prime k-tuples conjecture. Compare D. H. J. Polymath, arXiv version 4, p. 8, Claim 3.1 with all entries prime.",
         "path": "README.md",
         "prior_credit": "Maynard explicitly states the proposition recorded here. D. H. J. Polymath gives its integer-offset form and partial results. Hardy and Littlewood derive the corresponding counting asymptotic from Hypothesis X in 1923. Historical priority for the standalone infinitude formulation is undetermined here.",
-        "revision": "d0f7fa7dbe37856a5866baf1a8a61d56e10296a5",
-        "sha256": "f761a3f79a6cfc61e073d1880a4aad03ad2561337636078777652e3cc5620f44"
+        "revision": "000aed947e30c6e3c235226af9a8fdc3853ef784",
+        "sha256": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3"
       },
       "state": "preparing",
       "target_digest": "ae4e44508e8d7b651de917467e1be7a41876e2e88c5bef2a67ba3dd4b5a7f853"
