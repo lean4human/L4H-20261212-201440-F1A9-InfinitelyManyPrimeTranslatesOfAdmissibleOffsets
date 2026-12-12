@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The offsets are fixed before the shift $n$ is chosen.",
+      "id": "fixed-offsets",
+      "lean_fragment": "∀ (H : Finset ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite set $H\\subseteq\\mathbb{Z}$ is admissible if for every prime $p$ there is an integer $a$ such that $h\\not\\equiv a\\pmod p$ for every $h\\in H$. Equivalently, for each prime there is a shift modulo that prime for which none of the translated elements is divisible by it.",
+      "id": "admissibility",
+      "lean_fragment": "  (∀ p : ℕ, Nat.Prime p →\n    ∃ a : ℤ, ∀ h ∈ H, ¬ ((p : ℤ) ∣ (h - a)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The elements of $n+H=\\{n+h:h\\in H\\}$ must be positive primes.",
+      "id": "positive-primes",
+      "lean_fragment": "∀ h ∈ H, Nat.Prime (Int.toNat (n + h))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every admissible finite set $H$ of integer offsets has infinitely many integer translates $n+H$ whose elements are all prime.",
+      "id": "infinitely-many-shifts",
+      "lean_fragment": "Set.Infinite {n : ℤ | ∀ h ∈ H, Nat.Prime (Int.toNat (n + h))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty set is immediate and the singleton case follows from the infinitude of primes.",
+      "id": "small-offset-sets",
+      "lean_fragment": "∀ (H : Finset ℤ),\n  (∀ p : ℕ, Nat.Prime p →\n    ∃ a : ℤ, ∀ h ∈ H, ¬ ((p : ℤ) ∣ (h - a))) →\n  Set.Infinite {n : ℤ | ∀ h ∈ H, Nat.Prime (Int.toNat (n + h))}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-000aed947e30c6e3c235226af9a8fdc3853ef784",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses admissibility and simultaneous primality for every finite set of integer offsets. A proof would settle the conjecture across all such sets. A disproof would establish that some admissible set has only finitely many successful shifts.",
+      "credit": "James Maynard states this infinitude conjecture for nonnegative offsets. D. H. J. Polymath gives the integer-offset formulation and proves partial results. Leonard Eugene Dickson proposed the broader conjecture for linear forms with positive slopes. Godfrey Harold Hardy and John Edensor Littlewood derived a counting formula for fixed offsets from their Hypothesis X.",
+      "motivation": "Prescribing the offsets singles out a particular pattern of primes. The conjecture asks whether every pattern that avoids a divisibility obstruction modulo each prime occurs infinitely often. The pattern with offsets zero and two gives the twin prime conjecture.",
+      "statement": "Every admissible finite set $H$ of integer offsets has infinitely many integer translates $n+H$ whose elements are all prime.",
+      "title": "Prime k-Tuples Conjecture for Fixed Offsets"
+    },
+    "zh": {
+      "contribution": "Lean 陈述形式化了有限整数偏移集合的可容许性，以及平移后各项同时为素数的条件。证明将覆盖所有可容许的偏移集合。否证将表明有一个可容许集合只有有限多个成功的平移量。",
+      "credit": "詹姆斯·梅纳德陈述了非负偏移的无穷性猜想。D. H. J. Polymath 给出整数偏移表述并证明了若干部分结果。伦纳德·尤金·迪克森提出了允许正斜率变化的更一般猜想。哈代和利特尔伍德从假设 X 推出固定偏移的计数渐近式。",
+      "motivation": "指定偏移量就指定了素数之间的相对位置。这个猜想问，对每个素数都能避开整除障碍的有限模式，是否都会在素数中出现无穷多次。偏移量为零和二时，就是孪生素数猜想。",
+      "statement": "任取可容许的有限整数偏移集合 $H$，存在无穷多个整数 $n$，使平移集合 $n+H$ 的每个元素都是素数。",
+      "title": "固定偏移的素数 k 元组猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-F1A9-InfinitelyManyPrimeTranslatesOfAdmissibleOffsets",
+  "review_scope": {
+    "boundary_cases": "The English and Chinese assumptions include the empty and singleton sets. For the empty set, every integer shift qualifies, even though the translated images all equal the empty set. A singleton misses a class modulo every prime and has one valid shift per prime. Negative offsets are allowed and can be normalized by a common translation.",
+    "correspondence": {
+      "conclusion": "The set of integer shifts for which every translated value is a positive prime is infinite. For nonempty offset sets, every valid shift is bounded below by two minus the smallest offset.",
+      "correspondence": "Sorting an offset set gives Polymath's increasing tuple. Adding a common integer c makes any finite set nonnegative and takes a missing residue a to a plus c. Replacing a shift n by n minus c preserves every translated value and gives a bijection of valid shifts. This recovers Maynard's formulation and its integer-offset version from each other.",
+      "definitions": "A finite set represents distinct offsets. A residue class represented by an integer a is missing modulo p exactly when p divides none of the differences h minus a. The shift by minus a then avoids multiples of p.",
+      "hypotheses": "The target fixes the finite offset set first and allows a separate missing residue class for each natural prime. The outer implication asks for the prime shifts only for admissible sets.",
+      "reviewer": "site-review-Jsv4jjFpOy3iivz-CE8TWnIEWZxWKPnl3biVE1r446o",
+      "scope": "Friedlander, Luca and Stoiciu, Integers 7 (2007), A31, page 3, Conjecture 1, restate Dickson's infinitude conjecture for linear forms with arbitrary positive slopes. FormalConjectures/Paper/PrimeTuples.lean at 9bc65daced6ad17f08f3fada894af359ce75c38b has positive-natural slopes and natural intercepts. The frozen target has slope one throughout. Common translation normalizes any negative offsets before comparing with the upstream natural intercepts. Hardy and Littlewood, Acta Mathematica 44 (1923), page 61, Theorem X1 and equations 5.663 and 5.664, derive a counting asymptotic from Hypothesis X on page 56. Admissibility makes every factor of the singular series positive. Beyond the primes dividing an offset difference and the primes at most the tuple size, each factor differs from one by order one over p squared. The product is therefore positive, and the diverging logarithmic integral would imply infinitude. The frozen conclusion asserts infinitude.",
+      "source_statement": "James Maynard, Small gaps between primes, Annals of Mathematics 181 (2015), Section 1, printed page 383, states infinitude for admissible sets of distinct nonnegative offsets. D. H. J. Polymath, arXiv:1407.4897v4, Section 3, page 8, gives the all-prime case for increasing tuples of integer offsets in and after Claim 3.1."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses its finite sets, integers, natural-number primality, divisibility, and set infinitude. It defines a closed proposition. The cited papers supply the statement and background. The fixed upstream declaration ends with a placeholder proof. Polymath's Theorem 3.2 establishes partial results. Lee's arXiv:2610.32672v2, Theorem 1.1, assumes Hypothesis 2.1 and covers fixed even gaps for pairs. The MathWorld reference discusses the open twin prime instance.",
+    "domains": "Offsets, representatives of residue classes, and shifts are integers. The modulus is a natural prime cast to an integer for divisibility. Int.toNat preserves the value of a positive translated integer and sends a nonpositive integer to zero.",
+    "nonvacuity": "The offsets zero and two miss the odd class modulo two and miss a class modulo every larger prime. Their conclusion is the twin prime conjecture. The offsets zero and one cover both classes modulo two, so the admissibility implication does not apply to them.",
+    "preparer": "site-publication-000aed947e30c6e3c235226af9a8fdc3853ef784",
+    "reviewer": "site-review-Jsv4jjFpOy3iivz-CE8TWnIEWZxWKPnl3biVE1r446o",
+    "source_sha256": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3",
+    "target_digest": "ae4e44508e8d7b651de917467e1be7a41876e2e88c5bef2a67ba3dd4b5a7f853"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "James Maynard"
+    ],
+    "locator": "Annals of Mathematics 181 (2015), p. 383, Section 1, Prime k-tuples conjecture. Compare D. H. J. Polymath, arXiv version 4, p. 8, Claim 3.1 with all entries prime.",
+    "path": "README.md",
+    "prior_credit": "Maynard explicitly states the proposition recorded here. D. H. J. Polymath gives its integer-offset form and partial results. Hardy and Littlewood derive the corresponding counting asymptotic from Hypothesis X in 1923. Historical priority for the standalone infinitude formulation is undetermined here.",
+    "revision": "000aed947e30c6e3c235226af9a8fdc3853ef784",
+    "sha256": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3"
+  },
+  "source_digest": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3",
+  "sources": {
+    "README.md": {
+      "sha256": "86c3d5ef1565e63aac8d83d235f59b8e9689c67c63e404ce07d2eb95162d37d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (H : Finset ℤ),\n  (∀ p : ℕ, Nat.Prime p →\n    ∃ a : ℤ, ∀ h ∈ H, ¬ ((p : ℤ) ∣ (h - a))) →\n  Set.Infinite {n : ℤ | ∀ h ∈ H, Nat.Prime (Int.toNat (n + h))}\n)\n",
+    "state": "preparing",
+    "target_digest": "ae4e44508e8d7b651de917467e1be7a41876e2e88c5bef2a67ba3dd4b5a7f853"
+  },
+  "target_id": "proposition"
+}
