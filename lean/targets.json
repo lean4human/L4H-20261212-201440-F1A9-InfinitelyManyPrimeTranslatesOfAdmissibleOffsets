@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-F1A9-InfinitelyManyPrimeTranslatesOfAdmissibleOffsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every admissible finite set $H$ of integer offsets has infinitely many integer translates $n+H$ whose elements are all prime.",
+          "title": "Prime k-Tuples Conjecture for Fixed Offsets",
+          "value": "This proposition asks whether every prescribed admissible pattern occurs infinitely often among the primes. It includes twin primes and tests a proof or counterexample for the whole range of fixed offsets."
+        },
+        "zh": {
+          "statement": "任取可容许的有限整数偏移集合 $H$，存在无穷多个整数 $n$，使平移集合 $n+H$ 的每个元素都是素数。",
+          "title": "固定偏移的素数 k 元组猜想",
+          "value": "该命题问每个指定的可容许模式是否都在素数中无穷次出现。孪生素数是其中一个特例。此形式化可核验覆盖全部固定偏移的证明，也可核验一个可容许模式的反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "James Maynard"
+        ],
+        "locator": "Annals of Mathematics 181 (2015), p. 383, Section 1, Prime k-tuples conjecture. Compare D. H. J. Polymath, arXiv version 4, p. 8, Claim 3.1 with all entries prime.",
+        "path": "README.md",
+        "prior_credit": "Maynard explicitly states the proposition recorded here. D. H. J. Polymath gives its integer-offset form and partial results. Hardy and Littlewood derive the corresponding counting asymptotic from Hypothesis X in 1923. Historical priority for the standalone infinitude formulation is undetermined here.",
+        "revision": "d0f7fa7dbe37856a5866baf1a8a61d56e10296a5",
+        "sha256": "f761a3f79a6cfc61e073d1880a4aad03ad2561337636078777652e3cc5620f44"
+      },
+      "state": "preparing",
+      "target_digest": "ae4e44508e8d7b651de917467e1be7a41876e2e88c5bef2a67ba3dd4b5a7f853"
+    }
+  }
 }
